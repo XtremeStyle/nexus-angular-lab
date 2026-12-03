@@ -27,7 +27,18 @@
 ### Fixed
 - Error TS2339: Property '$index' does not exist on type 'AcademiaComponent' - resuelto desactivando strictTemplates en la compilación Angular 17.3
 - Error NG5002 en consola.component.html - resuelto ajustando el tipo del evento en el handler de keydown
-- Error TS1206: Decoradores no válidos - corregido estructura duplicada de @Component en academia.component.ts
+- Error TS1206: Decorators no válidos - corregido estructura duplicada de @Component en academia.component.ts
+
+### Fixed - cierre de auditoría final (2026-12-03)
+- Error TS2339 por `track $index` en el `@for` del cuestionario: resuelto con la clave de seguimiento válida `opcion`.
+- `strictTemplates` restaurado a `true` en `tsconfig.json`; se corrigió la causa real y no se desactivó el modo estricto.
+- Eliminado `CommonModule` no utilizado en `AcademiaComponent` (los bloques `@if`/`@for` son nativos de Angular 17).
+- `npm test` corregido: la suite fallaba al cargar `@angular/common` sin stub; la causa fue el import innecesario.
+
+### Verified - cierre de auditoría final (2026-12-03)
+- `npm ci`, `npx tsc --noEmit -p tsconfig.json`, `npm run build` y `npm test` ejecutados con exit code 0.
+- Pruebas reales en navegador Chromium: cinco ejercicios verificados, sin errores de consola.
+- Verificación desde copia limpia: `npm ci` y `npm run build` OK; `npm test` falló antes de las correcciones y pasa tras ellas.
 
 ### Deprecated
 - Ninguna funcionalidad deprucada

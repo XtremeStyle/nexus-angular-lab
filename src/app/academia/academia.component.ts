@@ -1,4 +1,3 @@
-import { CommonModule } from '@angular/common';
 import { Component, EventEmitter, Input, Output } from '@angular/core';
 import { MisionId } from '../mision/mision.component';
 
@@ -21,7 +20,7 @@ export const PREGUNTAS: readonly Pregunta[] = [
 export type Respuestas = Readonly<Record<string, number>>;
 export function contarAciertos(respuestas: Respuestas): number { return PREGUNTAS.filter(p => respuestas[p.id] === p.correcta).length; }
 
-@Component({ selector: 'app-academia', standalone: true, imports: [CommonModule], templateUrl: './academia.component.html', styleUrl: './academia.component.css' })
+@Component({ selector: 'app-academia', standalone: true, templateUrl: './academia.component.html', styleUrl: './academia.component.css' })
 export class AcademiaComponent {
   @Input() titulo = '';
   @Input() contador = 0;
