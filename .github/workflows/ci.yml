@@ -1,0 +1,39 @@
+name: NEXUS Angular CI
+
+on:
+  push:
+    branches: [master, main]
+  pull_request:
+    branches: [master, main]
+
+jobs:
+  build-test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+          cache: 'npm'
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Verify lockfile consistency
+        run: npm ls --depth=0
+
+      - name: Run TypeScript check
+        run: npx tsc --noEmit --project tsconfig.json
+
+      - name: Build Angular application
+        run: npm run build
+
+      - name: Run verification tests
+        run: npm test
