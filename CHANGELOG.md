@@ -52,3 +52,11 @@
 - Angular 17.3 y TypeScript 5.4 conservados por compatibilidad con el proyecto académico original
 - Node.js 20.x recomendado (entorno de referencia)
 - La compilación real y pruebas en navegador requieren ejecución en el equipo del estudiante
+
+### Changed - refinamiento final de presentación (2026-12-03)
+- README reescrito: enlaces relativos a los archivos que demuestran cada uno de los cinco ejercicios, tabla Ejercicio/Implementación/Evidencia en el código, capturas reales regeneradas.
+- Eliminada la referencia al informe interno `AUDITORIA_FINAL_NEXUS.md`, trasladado a la carpeta local `NEXUS_Entrega_Interna`.
+- `docs/RESULTADO_LOCAL.md` actualizado con el estado real de CI, compilación, pruebas y publicación.
+
+### Security - CI (2026-12-03)
+- `.github/workflows/ci.yml`: `actions/checkout@v4` → `actions/checkout@v5` y `actions/setup-node@v4` → `actions/setup-node@v5` (runtime Node 24) para eliminar la advertencia de deprecación de Node 20. El entorno de compilación de Angular se mantiene en Node 20 (`node-version: '20'`), sin cambios en Angular ni en TypeScript.

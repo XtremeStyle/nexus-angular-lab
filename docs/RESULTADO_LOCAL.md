@@ -1,7 +1,6 @@
-# Resultado local — NEXUS Angular Lab V7 (cierre de auditoría)
+# Resultado local — NEXUS Angular Lab V7 (cierre de auditoría y refinamiento)
 
-Fecha: 2026-12-03
-Sesión: auditoría independiente, correcciones y verificación final.
+Fecha: 2026-12-03 (cierre de auditoría) · 2026-12-03 (refinamiento final de presentación).
 Proyecto: NEXUS Angular Lab / Órbita (derivado de https://github.com/danielamq/base_agular).
 
 ## Entorno
@@ -19,10 +18,11 @@ Proyecto: NEXUS Angular Lab / Órbita (derivado de https://github.com/danielamq/
 
 | # | Comando | Código de salida | Resultado |
 |---|---|---|---|
-| 1 | `npm ci` | 0 | OK. Lockfile consistente con `package.json`; 807 paquetes instalados. |
-| 2 | `npx tsc --noEmit -p tsconfig.json` | 0 | OK. TypeScript estricto (`strict: true`) sin errores. |
-| 3 | `npm run build` | 0 | OK. Compilación de producción correcta con `strictTemplates: true`. |
+| 1 | `npm ci` | 0 | OK. Lockfile consistente con `package.json`. |
+| 2 | `npx tsc --noEmit -p tsconfig.json` | 0 | OK. TypeScript estricto (`strict: true`). |
+| 3 | `npm run build` | 0 | OK. Con `strictTemplates: true`. |
 | 4 | `npm test` | 0 | OK. 37 comprobaciones + suite de adaptación de lockfile. |
+| 5 | `npm ci` + `npm run build` + `npm test` en copia limpia final | 0 / 0 / 0 | OK. |
 
 ## Evidencias funcionales
 
@@ -30,34 +30,20 @@ Proyecto: NEXUS Angular Lab / Órbita (derivado de https://github.com/danielamq/
 |---|---|---|
 | 1 | Compilación real de Angular (`ng build`) con `strictTemplates: true` | ✅ Exitosa, sin errores. |
 | 2 | `tsc --noEmit` con `strict: true` | ✅ Sin errores. |
-| 3 | `npm test` (tests lógicos con primitivas simuladas + estructura) | ✅ 37 comprobaciones OK. |
-| 4 | Pruebas en navegador real (Chromium headless, Playwright) | ✅ Cinco ejercicios verificados; cero errores de consola; layout correcto. |
-| 5 | `npm ci` reproducible | ✅ Exitoso. |
+| 3 | `npm test` | ✅ 37 comprobaciones OK + suite lockfile OK. |
+| 4 | Pruebas en navegador real (Chromium headless, Playwright) | ✅ Cinco ejercicios verificados; cero errores de consola. |
+| 5 | `npm ci` reproducible | ✅ Exitosa. |
 
 ## Incidencias detectadas y corregidas
 
-1. `src/app/academia/academia.component.html` — Error de plantilla con `strictTemplates: true`:
-   - **Error:** `TS2339: Property '$index' does not exist on type 'AcademiaComponent'`.
-   - **Causa:** el `@for` del cuestionario usaba `track $index`, que no es un identificador válido de seguimiento en Angular 17.3.
-   - **Corrección:** `@for (opcion of pregunta.opciones; track opcion; let j = $index)`.
-2. `tsconfig.json` — `strictTemplates` estaba en `false`.
-   - **Corrección:** restaurado a `true`.
-   - **Evidencia posterior:** `ng build` exitosa con el valor restaurado.
-3. `src/app/academia/academia.component.ts` — import de `CommonModule` no utilizado (los bloques `@for`/`@if` son nativos de Angular 17; no se necesitaba `*ngFor`/`*ngIf`).
-   - **Corrección:** eliminado el import y la entrada de `imports`.
-   - **Efecto adicional:** `npm test` vuelve a ejecutarse correctamente (antes fallaba el stub de módulos de Angular para `@angular/common`).
+1. Error TS2339 por `@for` con `track $index` en el cuestionario: resuelto con clave de seguimiento válida (`track opcion`).
+2. `strictTemplates` desactivado: restaurado a `true` (se corrigió la causa real).
+3. `npm test` en fallo por import `CommonModule` innecesario: eliminado.
 
 ## Pruebas reales en navegador (resumen)
 
-- Carga inicial sin errores de consola.
-- Ejercicio 2: el encabezado se actualiza al escribir el título (`[(ngModel)]` / `FormsModule`).
-- Ejercicio 4: el contador incrementa de uno en uno y el reinicio vuelve a cero.
-- Ejercicio 3: se renderizan cuatro módulos desde el arreglo del padre; alternar persiste.
-- Ejercicio 5: el fondo calculado cambia con la variable CSS `--lab-bg` del tema.
-- Consola: comandos válidos y comandos rechazados sin ejecución externa.
-- Modo exposición, preferencias y navegación por teclado verificados.
-
-Detalle completo en `AUDITORIA_FINAL_NEXUS.md`.
+- Cinco ejercicios verificados; consola, modo exposición, preferencias y layout validados.
+- Capturas regeneradas con la aplicación compilada (`dist/`) y Chromium real (laboratorio escritorio/móvil, Guía, modo exposición).
 
 ## Estado final
 
@@ -65,10 +51,10 @@ Detalle completo en `AUDITORIA_FINAL_NEXUS.md`.
 - Compilación: ✅ exitosa.
 - Pruebas automatizadas: ✅ exitosas.
 - Pruebas en navegador: ✅ exitosas.
-- Pendiente: capturas revisadas visualmente por el operador; validación en dispositivos reales no disponible en este entorno.
+- GitHub Actions: ✅ run `47208971372` (commit `854e80b`) concluído en `success` tras actualizar acciones a `@v5` (Node 24).
+- Repositorio: ✅ público y accesible sin autenticación.
 
 ## Pendientes
 
-- Ejecución del workflow de GitHub Actions en GitHub y registro del run.
-- Publicación del repositorio y verificación pública.
-- Revisión visual manual de las capturas por el usuario.
+- Revisión visual manual de capturas por el usuario.
+- Dispositivos reales (móvil físico, teclado hardware) — verificación en Chromium headless.

@@ -30,18 +30,18 @@ Resultados reales obtenidos en el equipo de desarrollo (Node 26.8.2, npm 11.19.1
 | `npx tsc --noEmit -p tsconfig.json` | ✅ Exitoso. TypeScript estricto (`strict: true`). |
 | `npm run build` | ✅ Exitoso. `strictTemplates: true`. Bundle principal: ~227 kB. |
 | `npm test` | ✅ Exitoso. 37 comprobaciones de estructura/lógica + suite de adaptación de lockfile. |
-
-Pruebas reales en navegador (Chromium headless mediante Playwright): los cinco ejercicios verificados funcionalmente, consola de comandos, modo exposición, preferencias y navegación por teclado, sin errores en consola ni desbordamientos detectados en anchos de 320 px a 1920 px.
+| Pruebas en navegador real (Chromium headless, Playwright) | ✅ Exitoso. Cinco ejercicios verificados, consola, modo exposición, preferencias y layout. |
+| GitHub Actions (`NEXUS Angular CI`) | ✅ Éxito en el commit final `854e80b`. |
 
 ## Los cinco ejercicios
 
-| # | Requisito | Dónde está implementado | Cómo demostrarlo |
-|---|---|---|---|
-| 1 | Separar lógica, vista y estilos de los dos componentes originales | `src/app/app.component.{ts,html,css}` y `src/app/saludo/saludo.component.{ts,html,css}` | Abrir Guía, lección 01, y mostrar los archivos en el editor. |
-| 2 | Actualizar el título al escribir (two-way binding) | `app.component.ts` y `.html`: `FormsModule`, `[(ngModel)]="titulo"` | Escribir otro nombre y observar el encabezado. |
-| 3 | ListaComponent con arreglo de entrada y `@for` | `src/app/lista/`, `@Input() items`, `[items]="modulos()"` | Pausar y reactivar un módulo. |
-| 4 | Reiniciar el contador a cero | `saludo/`: evento `reiniciar`; `app.component.ts`: `contador.set(0)` | Energizar tres veces y reiniciar. |
-| 5 | Cambiar el fondo mediante variable CSS desde el padre | `app.component.html` y `.css`: `[style.--lab-bg]`, `var(--lab-bg)` | Escoger otro ambiente y comprobar el cambio de fondo. |
+| # | Requisito | Implementación | Evidencia en el código | Cómo demostrarlo |
+|---|---|---|---|---|
+| 1 | Separar lógica, vista y estilos de los dos componentes originales | `AppComponent` y `SaludoComponent` con `templateUrl` y `styleUrl` | [`app.component.ts`](src/app/app.component.ts) · [`saludo.component.ts`](src/app/saludo/saludo.component.ts) | Abrir Guía, lección 01, y mostrar los archivos en el editor. |
+| 2 | Actualizar el título al escribir (two-way binding) | `FormsModule` + `[(ngModel)]="titulo"` | [`app.component.html`](src/app/app.component.html) · [`app.component.ts`](src/app/app.component.ts) | Escribir otro nombre y observar el encabezado. |
+| 3 | ListaComponent con arreglo de entrada y `@for` | `@Input() items: Modulo[]` + `@for (item of items; track item.id)` | [`lista.component.ts`](src/app/lista/lista.component.ts) · [`lista.component.html`](src/app/lista/lista.component.html) | Pausar y reactivar un módulo. |
+| 4 | Reiniciar el contador a cero | `(reiniciar)` del hijo → `contador.set(0)` en el padre | [`saludo.component.ts`](src/app/saludo/saludo.component.ts) · [`app.component.ts`](src/app/app.component.ts) | Energizar tres veces y reiniciar. |
+| 5 | Cambiar el fondo mediante variable CSS desde el padre | `[style.--lab-bg]="tema().fondo"` + `var(--lab-bg)` | [`app.component.html`](src/app/app.component.html) · [`app.component.css`](src/app/app.component.css) | Escoger otro ambiente y comprobar el cambio de fondo. |
 
 Los controles de los ejercicios 2–5 están en **Laboratorio**. En **Guía** se explica también el primero. Activa **Exponer** para mostrar las referencias técnicas junto a los controles. Se conserva el botón de cambio de título con hora del proyecto original en Más > Preferencias.
 
@@ -60,17 +60,13 @@ Capturas reales de la aplicación en ejecución. Sin información personal.
 - `src/app/saludo/` y `src/app/lista/`: componentes hijos que reciben datos y emiten eventos.
 - `src/app/academia/`, `mision/`, `consola/` y `logros/`: guía y complementos opcionales.
 - `tests/`: comprobaciones de estructura, lógica aislada y recuperación del lockfile.
-- `docs/`: verificación, entrega, auditoría y cambios.
+- `docs/`: verificación, entrega, resultado local y capturas.
 
 Angular usa componentes standalone. El padre mantiene el contador y los módulos; los hijos reciben valores por `@Input` y devuelven acciones por `@Output`. Los cuatro temas usan propiedades CSS heredadas. No se añaden bibliotecas a las dependencias de clase.
 
 ## Complementos
 
 El menú Más contiene preferencias locales voluntarias, consola educativa, bitácora, logros y sesión. Las misiones y telemetría son opcionales. No sustituyen los requisitos ni constituyen una calificación o prueba académica. El modo Exponer permite ocultar los complementos sin perder el estado.
-
-## Estado de verificación
-
-Se ejecutaron 37 comprobaciones de lógica/estructura con primitivas de Angular simuladas y una suite adicional de adaptación del lockfile con datos sintéticos. Con la restauración de `strictTemplates: true` y la corrección de los mecanismos reales (`@for` con clave de seguimiento válida, sin `CommonModule` innecesario), la compilación real de Angular, la instalación reproducible y las pruebas en navegador fueron verificadas con éxito. Consulta `docs/VERIFICACION.md`, `docs/RESULTADO_LOCAL.md` y `AUDITORIA_FINAL_NEXUS.md` antes de entregar.
 
 ## Fuente y materiales de clase
 

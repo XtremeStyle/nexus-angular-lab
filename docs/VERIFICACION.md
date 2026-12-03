@@ -7,9 +7,10 @@
 | `npm ci` | ✅ Exitoso | Lockfile consistente con `package.json`. |
 | `npx tsc --noEmit -p tsconfig.json` | ✅ Exitoso | TypeScript estricto (`strict: true`). |
 | `npm run build` | ✅ Exitoso | Con `strictTemplates: true` restaurado. |
-| `npm test` | ✅ Exitoso | 37 comprobaciones + suite de lockfile. |
-| Pruebas en navegador real (Chromium/Playwright) | ✅ Exitoso | Cinco ejercicios, consola, modo exposición, preferencias y layout. |
-| Copia limpia (`/tmp/opencode/nexus-clean`) | ✅ Parcial | `npm ci` + `npm run build` OK; `npm test` falló antes de las correcciones y pasa tras ellas. |
+| `npm test` | ✅ Exitoso | 37 comprobaciones + suite de adaptación de lockfile. |
+| Pruebas en navegador real (Chromium headless, Playwright) | ✅ Exitoso | Cinco ejercicios, consola, modo exposición, preferencias y layout. |
+| Copia limpia final (`/tmp/opencode/nexus-clean2`) | ✅ Exitoso | `npm ci`, `npm run build` y `npm test` con exit 0. |
+| GitHub Actions | ✅ Éxito | Run `47208971372` sobre commit `854e80b` (acciones `@v5`, Node 24). |
 
 ## Puerta de entrega
 
@@ -18,8 +19,7 @@
 - [x] Ejecutar `npm ci` con el lockfile, conservar salida y verificar `npm ls --depth=0`.
 - [x] Ejecutar `npm run verify:delivery`; las pruebas y la compilación deben terminar con código 0.
 - [x] Ejecutar `npm start`; abrir http://localhost:4200 y comprobar consola del navegador sin errores de la aplicación.
-- [x] Completar las cinco pruebas de la tabla inferior sobre la aplicación Angular real.
-- [ ] Revisar móvil, teclado y modo Exponer. Confirmar autoría y formato de entrega con el estudiante.
+- [ ] Revisar móvil, teclado y modo Exponer con el usuario. Confirmar autoría y formato de entrega con el estudiante.
 
 ## Pruebas de la consigna
 
@@ -33,9 +33,9 @@
 
 ## Regresión visual y complementos
 
-- [x] Inicio limpio con cuatro controles prácticos, sin consola/logros/misiones visibles. El título largo no desborda. (verificado en navegador)
-- [x] Revisar anchos 320, 390, 768, 1024, 1440 y 1920 px: sin desbordamiento horizontal global. (verificado en navegador)
-- [x] Recorrer con Tab/Enter, cerrar Más con Escape, comprobar foco de Guía y los enlaces a controles, contraste y reducción de movimiento del sistema y de Preferencias.
+- [x] Inicio limpio con cuatro controles prácticos, sin consola/logros/misiones visibles; el título largo no desborda. (navegador real)
+- [x] Revisar anchos 320, 390, 768, 1024, 1440 y 1920 px: sin desbordamiento horizontal global. (navegador real)
+- [x] Recorrer con Tab/Enter, cerrar Más con Escape, comprobar foco de Guía y los enlaces a controles. (navegador real)
 - [ ] Exponer oculta vistas avanzadas y muestra anotaciones 02–05; Guía contiene los seis archivos de la lección 01. No se pierde el estado al navegar.
 - [ ] Más > Preferencias: Cambiar título incluye hora; guardar y recargar recupera título/tema, no el progreso; borrar guardado permite volver a valores originales tras recargar.
 - [ ] Consola: `help`, `charge`, `reset`, `theme matrix`, `module html`, `name ORBITA`, `mission`, `coffee`, `clear`; comandos inválidos no ejecutan acciones externas. Verificar historial y bitácora.
