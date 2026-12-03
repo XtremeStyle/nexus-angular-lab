@@ -1,0 +1,43 @@
+<section class="academy" id="academia" aria-label="Cinco ejercicios de Angular">
+  <div class="academy-layout">
+    <aside class="exercise-nav" aria-label="Índice de ejercicios">
+      <p class="index-label">Actividad / 5 ejercicios</p>
+      <div class="steps" role="group" aria-label="Seleccionar ejercicio para exponer">
+        @for (item of lecciones; track item.id; let i = $index) {
+          <button type="button" [class.current]="paso === i" [attr.aria-pressed]="paso === i" (click)="seleccionar(i)"><span>0{{ i+1 }}</span><strong>{{ item.titulo }}</strong></button>
+        }
+      </div>
+      <a class="source-link" href="https://github.com/danielamq/base_agular#8-ejercicios" target="_blank" rel="noopener noreferrer">Ver actividad original ↗</a>
+    </aside>
+    <div class="lesson-area">
+      <article class="lesson" aria-labelledby="lesson-title">
+        <div class="lesson-copy">
+          <span class="kicker">{{ leccion.concepto }}</span>
+          <h2 id="lesson-title">{{ leccion.titulo }}</h2>
+          <p>{{ leccion.explicacion }}</p>
+          <div class="demo-block">
+            <h3>Cómo demostrarlo</h3>
+            <p>{{ leccion.demo }}</p>
+            <button type="button" class="demo-link" (click)="irA.emit(leccion.destino)">{{ leccion.id === 'arquitectura' ? 'Ver los archivos de referencia' : 'Probar en el laboratorio' }} ↗</button>
+          </div>
+          <div class="evidence"><span>Estado actual</span><strong>{{ evidencia }}</strong>@if (leccion.mision; as objetivo) { <small>{{ completadas.includes(objetivo) ? 'Acción demostrada durante esta sesión.' : 'Acción aún no demostrada.' }}</small> }</div>
+        </div>
+        <div class="code-window"><div><span>{{ leccion.archivo }}</span></div><pre><code>{{ leccion.codigo }}</code></pre><small>Fragmento abreviado para explicar el concepto. Los archivos reales están en src/app.</small></div>
+      </article>
+      @if (paso === 0) {
+        <section id="arquitectura" class="architecture" aria-labelledby="arch-title">
+          <h3 id="arch-title">Archivos de referencia</h3>
+          <div class="file-tree"><div><strong>src/app/</strong><ul><li><code>app.component.html</code><span>Plantilla</span></li><li><code>app.component.css</code><span>Estilos</span></li><li><code>app.component.ts</code><span>Lógica</span></li></ul></div><div><strong>src/app/saludo/</strong><ul><li><code>saludo.component.html</code><span>Plantilla</span></li><li><code>saludo.component.css</code><span>Estilos</span></li><li><code>saludo.component.ts</code><span>Lógica</span></li></ul></div></div>
+          <p>ListaComponent y los componentes complementarios siguen la misma estructura.</p>
+        </section>
+      }
+      <div class="lesson-nav"><button type="button" (click)="seleccionar(paso - 1)" [disabled]="paso === 0">← Anterior</button><span>{{ paso + 1 }} de {{ lecciones.length }}</span><button type="button" (click)="seleccionar(paso + 1)" [disabled]="paso === lecciones.length - 1">Siguiente →</button></div>
+    </div>
+  </div>
+  @if (!exposicion) {
+    <details class="quiz" id="quiz"><summary>Desafío opcional <span>{{ aciertos }}/{{ preguntas.length }} correctas</span></summary><div class="quiz-content"><div class="quiz-head"><div><span class="kicker">CONTROL DE CONOCIMIENTOS / OPCIONAL</span><h3>¿Entendiste el sistema?</h3><p>Elige una respuesta por pregunta. Puedes corregir tus elecciones y consultar la explicación. No es una nota académica.</p></div><strong aria-live="polite">{{ aciertos }}/{{ preguntas.length }}</strong></div>
+      <div class="question-grid">@for (pregunta of preguntas; track pregunta.id; let i = $index) { <fieldset><legend>{{ i + 1 }}. {{ pregunta.texto }}</legend><div class="options">@for (opcion of pregunta.opciones; track $index; let j = $index) { <button type="button" (click)="responder.emit({ id: pregunta.id, opcion: j })" [class.correct]="respuestas[pregunta.id] === j && j === pregunta.correcta" [class.incorrect]="respuestas[pregunta.id] === j && j !== pregunta.correcta" [attr.aria-pressed]="respuestas[pregunta.id] === j">{{ opcion }}</button> }</div>@if (respuestas[pregunta.id] !== undefined) { <p class="feedback" aria-live="polite">{{ respuestas[pregunta.id] === pregunta.correcta ? '✓ Correcto. ' + pregunta.explicacion : 'Todavía no. Revisa el concepto y vuelve a intentarlo.' }}</p> }</fieldset> }</div>
+      <div class="quiz-end"><button type="button" (click)="reiniciarQuiz.emit()">↻ Volver a empezar</button>@if (aciertos === preguntas.length) { <strong role="status">¡Cinco de cinco! El núcleo de Angular está a salvo.</strong> }</div>
+    </div></details>
+  }
+</section>

@@ -1,0 +1,9 @@
+<section class="achievements" id="logros" aria-labelledby="achievements-title">
+  <header><div><span class="kicker">08 / COLECCIÓN DEL OPERADOR</span><h2 id="achievements-title">Archivo de logros</h2><p>Recompensas de la sesión. Sin puntos inventados ni desbloqueos automáticos.</p></div><strong class="count" aria-live="polite">{{ obtenidos.length }}<small>/{{ catalogo.length }}</small></strong></header>
+  <div class="bar" role="progressbar" aria-label="Logros obtenidos" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="porcentaje"><i [style.width.%]="porcentaje"></i></div>
+  <div class="collection">
+    @for (logro of catalogo; track logro.id) {
+      <article [class.earned]="obtenidos.includes(logro.id)"><div class="medal" aria-hidden="true">{{ obtenidos.includes(logro.id) ? logro.icono : '◇' }}</div><div><span class="state">{{ obtenidos.includes(logro.id) ? 'DESBLOQUEADO' : 'CLASIFICADO' }}</span><h3>{{ logro.titulo }}</h3><p>{{ logro.pista }}</p></div></article>
+    }
+  </div>
+</section>

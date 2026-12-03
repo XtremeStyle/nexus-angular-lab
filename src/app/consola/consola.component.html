@@ -1,0 +1,14 @@
+<section class="console" id="consola" aria-labelledby="console-title">
+  <header><div><span class="kicker">07 / INTERFAZ DE COMANDOS</span><h2 id="console-title">NEXUS Shell<span>.</span></h2><p>Controla el mismo estado del laboratorio por texto. No ejecuta comandos del sistema operativo.</p></div><span class="chip">LOCAL / SIM</span></header>
+  <div class="window">
+    <div class="window-bar"><span class="dots" aria-hidden="true"><i></i><i></i><i></i></span><span>operator&#64;nexus:~</span><span>v4.0</span></div>
+    <div class="output" role="log" aria-label="Últimas entradas y respuestas de la consola, más recientes primero" aria-live="polite">
+      @for (linea of lineas; track linea.id) {
+        <div class="line" [class.command]="linea.tipo === 'orden'" [class.error]="linea.tipo === 'error'"><span aria-hidden="true">{{ linea.tipo === 'orden' ? '$' : linea.tipo === 'error' ? '!' : '›' }}</span><span>{{ linea.texto }}</span></div>
+      } @empty { <p>Consola limpia. Escribe help para empezar.</p> }
+    </div>
+    <form (ngSubmit)="enviar(entrada)" class="prompt"><label for="comando">$</label><input id="comando" name="comando" [(ngModel)]="entrada" (keydown.arrowup)="navegar($event, -1)" (keydown.arrowdown)="navegar($event, 1)" placeholder="Escribe help..." aria-label="Comando del laboratorio" maxlength="100" autocomplete="off" spellcheck="false"><button type="submit">Ejecutar ↵</button></form>
+  </div>
+  <div class="shortcuts" aria-label="Comandos rápidos">@for (orden of sugeridos; track orden) { <button type="button" (click)="enviar(orden)">{{ orden }}</button> }</div>
+  <small>Los resultados más recientes aparecen arriba. ↑ / ↓ recupera comandos anteriores. Los comandos rápidos realizan la misma acción que escribirlos.</small>
+</section>

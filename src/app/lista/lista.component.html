@@ -1,0 +1,9 @@
+<ul class="module-list">
+  @for (item of items; track item.id) {
+    <li class="module" [class.inactive]="!item.activo">
+      <div class="module-icon" aria-hidden="true">{{ item.icono }}</div>
+      <div class="module-info"><h3>{{ item.nombre }}</h3><p>{{ item.descripcion }}</p></div>
+      <button type="button" class="switch" [attr.aria-label]="'Estado simulado de ' + item.nombre" role="switch" [attr.aria-checked]="item.activo" (click)="alternar.emit(item.id)"><span class="switch-track"><i></i></span><span>{{ item.activo ? 'Activo' : 'En pausa' }}</span></button>
+    </li>
+  } @empty { <li class="empty">No hay módulos disponibles.</li> }
+</ul>

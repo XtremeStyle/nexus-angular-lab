@@ -1,0 +1,19 @@
+/* Las filas comparten un único panel. No hay tarjetas anidadas. */
+:host { display:block; }
+.module-list { padding:0; margin:0; list-style:none; }
+.module { display:flex; align-items:center; gap:12px; padding:17px 0; border-bottom:1px solid var(--border); }
+.module:last-child { border-bottom:0; }
+.module-icon { flex:0 0 38px; height:38px; display:grid; place-items:center; border-radius:8px; background:rgba(var(--accent-rgb),.07); color:var(--accent); font:650 13px ui-monospace,monospace; }
+.module-info { flex:1; min-width:0; }
+.module-info h3 { margin:0 0 4px; font-size:15px; line-height:1.25; letter-spacing:-.02em; font-weight:650; }
+.module-info p { margin:0; font-size:12px; line-height:1.45; color:var(--muted); }
+.inactive .module-icon { background:rgba(255,255,255,.025); color:var(--muted); }
+.switch { flex:0 0 62px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:4px; min-height:44px; padding:3px; border:0; border-radius:7px; background:transparent; color:var(--fg); font-size:10px; }
+.switch:hover { background:rgba(var(--accent-rgb),.06); }
+.switch-track { display:flex; align-items:center; width:36px; height:21px; padding:3px; border-radius:20px; border:1px solid rgba(var(--accent-rgb),.35); background:rgba(var(--accent-rgb),.17); }
+.switch-track i { display:block; width:13px; height:13px; border-radius:50%; background:var(--accent); transform:translateX(14px); transition:transform .18s ease,background .18s ease; }
+.inactive .switch { color:var(--muted); }
+.inactive .switch-track { background:rgba(255,255,255,.045); border-color:var(--border); }
+.inactive .switch-track i { background:var(--muted); transform:translateX(0); }
+.empty { color:var(--muted); font-size:13px; padding:18px 0; }
+@media(max-width:390px) { .module { gap:9px; padding:14px 0; }.module-icon { flex-basis:32px; height:32px; }.switch { flex-basis:50px; } }

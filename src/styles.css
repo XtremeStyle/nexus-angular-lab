@@ -1,0 +1,16 @@
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body { margin: 0; background: #10131f; color: #f4f3ff; font-family: 'Segoe UI', system-ui, sans-serif; line-height: 1.5; }
+button, input { font: inherit; }
+button { cursor: pointer; }
+button:focus-visible, a:focus-visible, input:focus-visible, summary:focus-visible { outline: 2px solid var(--accent, #b4a0ff); outline-offset: 4px; }
+a { color: inherit; }
+button:disabled { cursor: not-allowed; }
+::selection { color: #10131f; background: #c8baff; }
+.boot { padding: 3rem; text-align: center; color: #c8baff; }
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+}
+/* Preferencia de movimiento de la sesión, también aplicada a los componentes hijos. */
+.lab.motion-off *, .lab.motion-off *::before, .lab.motion-off *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; scroll-behavior: auto !important; }
+html:has(.lab.motion-off) { scroll-behavior: auto; }

@@ -1,0 +1,27 @@
+/* Un contador claro, una sola escala visual y controles explícitos. */
+:host { display:block; }
+.reactor { display:flex; flex-direction:column; align-items:stretch; }
+.reactor-stage { width:min(100%,238px); aspect-ratio:1; position:relative; align-self:center; color:var(--accent); margin:0 auto 1px; }
+.dial { width:100%; height:100%; display:block; }
+.track,.progress { fill:none; stroke:currentColor; stroke-width:7; }
+.track { opacity:.15; }
+.progress { stroke-linecap:round; transition:stroke-dashoffset .32s ease,opacity .2s ease; }
+.tick { stroke:currentColor; stroke-width:1.6; opacity:.14; transition:opacity .25s ease; }
+.tick.lit { opacity:.75; }
+.dial-text { position:absolute; inset:0; display:flex; flex-direction:column; align-items:center; justify-content:center; }
+.dial-text output { font-size:clamp(48px,6vw,66px); color:var(--fg); line-height:1; font-weight:710; letter-spacing:-.06em; font-variant-numeric:tabular-nums; max-width:68%; overflow-wrap:anywhere; text-align:center; }
+.dial-text output.long-count { font-size:clamp(20px,3vw,31px); }
+.dial-text>span { color:var(--muted); font-size:13px; margin-top:5px; }
+.reactor-status { display:flex; justify-content:space-between; align-items:center; gap:12px; margin:0 0 13px; color:var(--muted); font-size:11px; letter-spacing:.03em; }
+.reactor-status span:first-child { font-size:10px; }
+.reactor-status span:last-child { font-variant-numeric:tabular-nums; }
+.reactor-actions { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+.reactor-actions button { min-height:46px; padding:9px; border-radius:9px; font-size:13px; font-weight:650; border:1px solid var(--border); transition:background .16s,transform .16s; }
+.reactor-actions button:active { transform:scale(.98); }
+.charge-button { background:var(--accent); color:#10131f; border-color:transparent!important; }
+.charge-button:hover { filter:brightness(1.08); }
+.reset-button { background:transparent; color:var(--fg); }
+.reset-button:hover { background:rgba(var(--accent-rgb),.08); }
+.reactor-actions button span { margin-right:3px; }
+.reactor-message { margin-top:11px; min-height:18px; text-align:center; font-size:12px; line-height:1.5; color:var(--muted); }
+.reactor-message span { color:var(--accent); }

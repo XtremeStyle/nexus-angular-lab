@@ -1,0 +1,113 @@
+<div class="lab" [class.exposition]="exposicion()" [class.motion-off]="movimientoReducido()" [style.--lab-bg]="tema().fondo" [style.--accent]="tema().acento" [style.--accent-rgb]="tema().rgb" [style.--detail]="tema().detalle">
+  <a class="skip" href="#contenido">Saltar al contenido</a>
+  <header class="topbar">
+    <div class="top-inner">
+      <button type="button" class="brand" (click)="pulsoSecreto()" aria-label="NEXUS, insignia del laboratorio" title="Los grandes descubrimientos requieren insistencia">
+        <img src="assets/nexus.svg" alt="" width="34" height="34"><span><strong>NEXUS<span class="brand-dot">.</span></strong><small>ANGULAR LAB</small></span>
+      </button>
+      <nav aria-label="Secciones del laboratorio">
+        @for (item of navegacion; track item.id) {
+          @if (!item.extra) {
+            <button type="button" [class.active]="vista() === item.id" [attr.aria-current]="vista() === item.id ? 'page' : null" (click)="cambiarVista(item.id)">{{ item.etiqueta }}</button>
+          }
+        }
+        @if (!exposicion()) {
+          <div class="more-nav" (focusout)="cerrarMenuAlSalir($event)" (keydown.escape)="menuAbierto.set(false); mas.focus()">
+            <button #mas type="button" class="more-trigger" [class.active]="esVistaExtra()" [attr.aria-expanded]="menuAbierto()" aria-controls="navegacion-extra" (click)="menuAbierto.set(!menuAbierto())">Más <span aria-hidden="true">⌄</span></button>
+            <div id="navegacion-extra" class="more-menu" [hidden]="!menuAbierto()" aria-label="Opciones adicionales">
+              @for (item of navegacion; track item.id) {
+                @if (item.extra) {
+                  <button type="button" [class.active]="vista() === item.id" [attr.aria-current]="vista() === item.id ? 'page' : null" (click)="cambiarVista(item.id)">{{ item.etiqueta }}</button>
+                }
+              }
+            </div>
+          </div>
+        }
+      </nav>
+      <button type="button" class="expo-toggle" (click)="alternarExposicion()" [attr.aria-pressed]="exposicion()">{{ exposicion() ? 'Salir de exposición' : 'Exponer' }}</button>
+    </div>
+  </header>
+  <main id="contenido" class="workspace" tabindex="-1">
+    <section class="view" [hidden]="vista() !== 'inicio'" aria-labelledby="inicio-titulo">
+      <header class="view-heading home-heading">
+        <div><p class="eyebrow">LABORATORIO / ANGULAR 17</p><h1 id="inicio-titulo" tabindex="-1">{{ titulo.trim() || 'Laboratorio sin nombre' }}<span>.</span></h1><p>Un espacio para explorar componentes, datos y eventos.</p></div>
+        @if (exposicion()) { <span class="presentation-label">Modo de exposición</span> }
+      </header>
+      <div class="lab-controls">
+        <section class="identity" id="identidad">
+          <label for="titulo">Nombre del laboratorio @if (exposicion()) { <code>02 · ngModel</code> }</label>
+          <input id="titulo" type="text" [(ngModel)]="titulo" (ngModelChange)="tituloEditado($event)" maxlength="42" placeholder="Escribe un título" autocomplete="off">
+          @if (exposicion()) { <p class="exercise-hint">El campo y el encabezado comparten el mismo valor.</p> }
+        </section>
+        <section class="ambient" id="ajustes" aria-labelledby="ambiente-titulo">
+          <div class="control-label" id="ambiente-titulo">Ambiente @if (exposicion()) { <code>05 · CSS</code> }</div>
+          <div class="themes" role="group" aria-labelledby="ambiente-titulo">
+            @for (opcion of temas; track opcion.id) {
+              <button type="button" class="theme" [class.selected]="tema().id === opcion.id" [attr.aria-pressed]="tema().id === opcion.id" (click)="cambiarTema(opcion)">
+                <span class="swatch" [style.background]="opcion.acento" aria-hidden="true"></span><span>{{ opcion.nombre }}</span>
+              </button>
+            }
+          </div>
+          @if (exposicion()) { <p class="exercise-hint">El padre actualiza la variable CSS <code>--lab-bg</code>.</p> }
+        </section>
+      </div>
+      <div class="home-grid">
+        <section class="panel reactor-panel" id="reactor" aria-labelledby="reactor-titulo">
+          <header class="panel-heading"><div><h2 id="reactor-titulo">Reactor</h2><p class="panel-subtitle">Contador de pulsos</p></div>@if (exposicion()) { <code class="concept">04 · &#64;Output</code> }</header>
+          <app-saludo [contador]="contador()" (incrementar)="contadorActualizado($event)" (reiniciar)="reiniciarContador()"></app-saludo>
+          @if (exposicion()) { <p class="exercise-hint panel-hint">El hijo emite eventos; el padre cambia el signal del contador y lo devuelve al hijo.</p> }
+        </section>
+        <section class="panel modules-panel" id="modulos" aria-labelledby="modulos-titulo">
+          <header class="panel-heading"><div><h2 id="modulos-titulo">Módulos</h2><p class="panel-subtitle" aria-live="polite">{{ modulosActivos() }} de {{ modulos().length }} activos · Simulación</p></div>@if (exposicion()) { <code class="concept">03 · &#64;Input / &#64;for</code> }</header>
+          <app-lista [items]="modulos()" (alternar)="alternarModulo($event)"></app-lista>
+          @if (exposicion()) { <p class="exercise-hint panel-hint">ListaComponent recibe el arreglo del padre y renderiza cada elemento con <code>&#64;for</code>.</p> }
+        </section>
+      </div>
+      @if (secreto() && !exposicion()) { <aside class="secret" aria-live="polite"><span aria-hidden="true">☕</span><div><strong>Protocolo café desbloqueado</strong><p>No mejora el rendimiento de Angular, pero sí el ánimo del operador.</p></div></aside> }
+    </section>
+    <section class="view" [hidden]="vista() !== 'sistema' || exposicion()" aria-labelledby="sistema-titulo">
+      <header class="view-heading"><div><h1 id="sistema-titulo" tabindex="-1">Preferencias<span>.</span></h1><p>Ajustes opcionales de tu laboratorio.</p></div></header>
+      <section class="panel settings-panel preferences-panel">
+        <h2>Personalización</h2>
+        <div class="preference-row"><div><strong>Cambio automático de título</strong><p>El botón del proyecto base actualiza el nombre con la hora del clic.</p></div><button type="button" class="secondary-button" (click)="cambiarTitulo()">Cambiar título</button></div>
+        <div class="preference-row"><div><strong>Movimiento</strong><p>Reduce las transiciones y los efectos.</p></div><button type="button" class="secondary-button" (click)="alternarMovimiento()" [attr.aria-pressed]="movimientoReducido()">{{ movimientoReducido() ? 'Restaurar animaciones' : 'Reducir animaciones' }}</button></div>
+        <div class="preference-row"><div><strong>Guardar en este navegador</strong><p>Solo el nombre y el ambiente, no el progreso.</p></div><div class="preference-buttons"><button type="button" class="secondary-button" (click)="guardarPreferencias()">Guardar</button><button type="button" class="text-button" (click)="borrarPreferencias()">Borrar guardado</button></div></div>
+        <p class="preference-status" role="status">{{ estadoPreferencias() }}</p>
+      </section>
+    </section>
+    <section class="view" [hidden]="vista() !== 'academia'" aria-labelledby="academia-vista-titulo">
+      <header class="view-heading"><div><h1 id="academia-vista-titulo" tabindex="-1">Guía<span>.</span></h1><p>Los cinco requisitos del proyecto base, con código y una demostración.</p></div></header>
+      <app-academia [titulo]="titulo" [contador]="contador()" [modulosActivos]="modulosActivos()" [totalModulos]="modulos().length" [tema]="tema().nombre" [completadas]="misiones()" [respuestas]="respuestas()" [exposicion]="exposicion()" (responder)="responderQuiz($event)" (reiniciarQuiz)="reiniciarQuiz()" (irA)="irAControl($event)"></app-academia>
+    </section>
+    <section class="view" [hidden]="vista() !== 'herramientas' || exposicion()" aria-labelledby="herramientas-titulo">
+      <header class="view-heading"><div><p class="eyebrow">Exploración avanzada</p><h1 id="herramientas-titulo" tabindex="-1">Herramientas<span>.</span></h1><p>Control por comandos, registro de eventos y recompensas.</p></div></header>
+      <div class="subnav" role="group" aria-label="Herramientas del laboratorio">
+        <button type="button" [attr.aria-pressed]="herramienta() === 'consola'" (click)="herramienta.set('consola')">Consola</button>
+        <button type="button" [attr.aria-pressed]="herramienta() === 'bitacora'" (click)="herramienta.set('bitacora')">Bitácora</button>
+        <button type="button" [attr.aria-pressed]="herramienta() === 'logros'" (click)="herramienta.set('logros')">Logros <span>{{ logros().length }}/{{ totalLogros }}</span></button>
+      </div>
+      <div [hidden]="herramienta() !== 'consola'"><app-consola [lineas]="lineas()" [historial]="historialComandos()" (ejecutar)="ejecutarComando($event)"></app-consola></div>
+      <div [hidden]="herramienta() !== 'bitacora'"><section class="panel log-panel" id="bitacora">
+        <header class="panel-heading"><div><h2>Bitácora de eventos</h2></div><button type="button" class="text-button" (click)="limpiarRegistro()">Limpiar</button></header>
+        <div class="terminal" aria-live="polite" aria-label="Eventos recientes">
+          @for (evento of eventos(); track evento.id) {
+            <div class="log-line"><span class="log-time">{{ evento.hora }}</span><span class="log-arrow">›</span><span>{{ evento.texto }}</span></div>
+          } @empty { <p class="empty-log">Sin eventos. El laboratorio aguarda instrucciones.</p> }
+        </div>
+      </section></div>
+      <div [hidden]="herramienta() !== 'logros'"><app-logros [obtenidos]="logros()"></app-logros>@if (logroReciente()) { <p class="recent-achievement" aria-live="polite">{{ logroReciente() }}</p> }</div>
+    </section>
+    <section class="view" [hidden]="vista() !== 'sesion' || exposicion()" aria-labelledby="sesion-titulo">
+      <header class="view-heading"><div><p class="eyebrow">Archivo de operación</p><h1 id="sesion-titulo" tabindex="-1">Tu sesión<span>.</span></h1><p>Consulta tu progreso y decide cuándo comenzar de nuevo.</p></div></header>
+      <div class="session-grid">
+        <section class="panel session-panel"><h2>Resumen</h2><dl class="summary-list"><div><dt>Misiones completadas</dt><dd>{{ misiones().length }}/5</dd></div><div><dt>Logros desbloqueados</dt><dd>{{ logros().length }}/{{ totalLogros }}</dd></div><div><dt>Pulsos actuales</dt><dd>{{ contador() }}</dd></div><div><dt>Pico de energía</dt><dd>{{ pico() }}</dd></div><div><dt>Módulos activos</dt><dd>{{ modulosActivos() }}/{{ modulos().length }}</dd></div><div><dt>Ambiente</dt><dd>{{ tema().nombre }}</dd></div><div><dt>Cuestionario</dt><dd>{{ aciertos() }}/5</dd></div></dl><details class="telemetry-disclosure"><summary>Ver telemetría <span>Pico: {{ pico() }}</span></summary><div class="telemetry"><div><strong>Pico: {{ pico() }} pulsos</strong><small>Últimas {{ historial().length }} lecturas (incluye reinicios).</small></div><svg viewBox="0 0 240 60" role="img" aria-label="Historial de pulsos del reactor"><path d="M8 8H232 M8 30H232 M8 52H232" class="graph-grid"/><polyline [attr.points]="puntosGrafica()" class="graph-line"/>@if (historial().length === 1) { <circle cx="8" cy="52" r="3" fill="currentColor"/> }</svg></div></details></section>
+        <section class="panel session-panel"><h2>Exportar y reiniciar</h2><p>Descarga un resumen de esta sesión en texto. No constituye una certificación académica.</p><button type="button" class="report-button" (click)="descargarInforme()">Descargar informe ↓</button><small role="status">{{ estadoInforme() }}</small><hr><h3>Nueva misión</h3><p>Reinicia el progreso temporal, los módulos, el reactor y los logros. Conserva tu título y ambiente.</p>
+          @if (confirmarReinicio()) { <div class="confirm-box"><p>¿Reiniciar la sesión actual?</p><div><button class="session-reset" type="button" (click)="reiniciarSesionConfirmada()">Sí, reiniciar</button><button type="button" class="text-button" (click)="confirmarReinicio.set(false)">Cancelar</button></div></div> }
+          @else { <button type="button" class="session-reset" (click)="confirmarReinicio.set(true)">Nueva misión ↻</button> }
+        </section>
+      </div>
+      <details class="optional-missions"><summary>Misiones de exploración <span>{{ misiones().length }}/5</span></summary><app-mision [completadas]="misiones()" (irA)="irAControl($event)"></app-mision></details>
+    </section>
+    <footer><span>NEXUS<span class="brand-dot">.</span> / V7 · Órbita</span><a href="https://github.com/danielamq/base_agular" target="_blank" rel="noopener noreferrer">Proyecto base de la profesora ↗</a></footer>
+  </main>
+</div>

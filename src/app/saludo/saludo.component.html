@@ -1,0 +1,19 @@
+<div class="reactor">
+  <div class="reactor-stage">
+    <svg class="dial" viewBox="0 0 260 260" aria-hidden="true">
+      <circle cx="130" cy="130" r="94" class="track"/>
+      <circle cx="130" cy="130" r="94" pathLength="100" class="progress" [attr.stroke-dasharray]="'100 100'" [attr.stroke-dashoffset]="100 - porcentaje" [style.opacity]="porcentaje > 0 ? 1 : 0" transform="rotate(-90 130 130)"/>
+      @for (marca of marcas; track marca; let i = $index) {
+        <line x1="130" y1="54" x2="130" y2="61" [attr.transform]="'rotate(' + marca + ' 130 130)'" [class.lit]="i < porcentaje * marcas.length / 100" class="tick"/>
+      }
+    </svg>
+    <div class="dial-text"><output aria-live="polite" aria-label="Pulsos del contador" [class.long-count]="contador >= 100000">{{ contador }}</output><span>pulsos</span></div>
+  </div>
+  <div class="reactor-status" role="progressbar" aria-label="Carga visual del reactor" [attr.aria-valuenow]="porcentaje" aria-valuemin="0" aria-valuemax="100"><span>{{ estado }}</span><span>{{ porcentaje }}%</span></div>
+  <div class="reactor-actions"><button type="button" class="charge-button" (click)="sumar()"><span>ϟ</span> Energizar +1</button><button type="button" class="reset-button" (click)="reset()"><span>↻</span> Reiniciar</button></div>
+  <div class="reactor-message">
+    @if (contador >= 10) { <span>✦</span> Reactor al 100%. Los pulsos pueden seguir aumentando. }
+    @else if (contador >= 3) { <span>✦</span> Tres pulsos o más. La ciencia está funcionando. }
+    @else { <span>·</span> Cada clic suma un pulso. }
+  </div>
+</div>

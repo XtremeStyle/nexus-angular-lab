@@ -1,0 +1,10 @@
+<section class="mission" id="mision" aria-labelledby="mission-title">
+  <header class="mission-head"><div><h2 id="mission-title">Tu misión</h2><p>Completa las acciones en cualquier orden.</p></div><strong aria-live="polite">{{ completadas.length }}<small>/{{ misiones.length }}</small></strong></header>
+  <div class="mission-bar" role="progressbar" aria-label="Progreso de misiones" aria-valuemin="0" aria-valuemax="100" [attr.aria-valuenow]="porcentaje"><i [style.width.%]="porcentaje"></i></div>
+  <ol class="mission-steps">
+    @for (mision of misiones; track mision.id; let i = $index) {
+      <li><button type="button" class="mission-step" [class.done]="completadas.includes(mision.id)" (click)="irA.emit(mision.destino)"><span class="step-number" [attr.aria-label]="completadas.includes(mision.id) ? 'Completado' : 'Pendiente'">{{ completadas.includes(mision.id) ? '✓' : i + 1 }}</span><span class="step-copy"><strong>{{ mision.titulo }}</strong><small>{{ mision.accion }}</small></span><span class="arrow" aria-hidden="true">→</span></button></li>
+    }
+  </ol>
+  @if (!siguiente) { <p class="mission-done" role="status">Misión completada. ¡El laboratorio sobrevivió!</p> }
+</section>
