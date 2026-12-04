@@ -2,6 +2,8 @@
 
 **Edición FINAL de entrega**
 
+Realizado por: **Jose Manuel Valencia Gallego**
+
 Laboratorio interactivo desarrollado a partir del [proyecto base de Angular de la profesora](https://github.com/danielamq/base_agular). Los cinco ejercicios se representan mediante un reactor, una lista de módulos simulados, una identidad editable y cuatro ambientes. La aplicación no controla hardware real ni necesita un servidor de datos.
 
 ## Ejecutar
