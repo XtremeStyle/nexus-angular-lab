@@ -1,6 +1,6 @@
-# NEXUS — Angular Lab / Órbita
+# NEXUS — Angular Lab 
 
-**Versión 7.0 · Edición de entrega académica**
+**Edición FINAL de entrega**
 
 Laboratorio interactivo desarrollado a partir del [proyecto base de Angular de la profesora](https://github.com/danielamq/base_agular). Los cinco ejercicios se representan mediante un reactor, una lista de módulos simulados, una identidad editable y cuatro ambientes. La aplicación no controla hardware real ni necesita un servidor de datos.
 
@@ -66,7 +66,7 @@ Angular usa componentes standalone. El padre mantiene el contador y los módulos
 
 ## Complementos
 
-El menú Más contiene preferencias locales voluntarias, consola educativa, bitácora, logros y sesión. Las misiones y telemetría son opcionales. No sustituyen los requisitos ni constituyen una calificación o prueba académica. El modo Exponer permite ocultar los complementos sin perder el estado.
+El menú "Más" contiene preferencias locales voluntarias, consola educativa, bitácora, logros y sesión. Las misiones y telemetría son opcionales. No sustituyen los requisitos. El modo Exponer permite ocultar los complementos sin perder el estado y permite visualizar un poco de su funcionamiento "detras".
 
 ## Fuente y materiales de clase
 
